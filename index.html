@@ -383,6 +383,40 @@
             font-weight: 600;
         }
 
+
+        /* Nav right group */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-search-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.6);
+            pointer-events: none;
+            transition: opacity 0.3s var(--ease-out-expo), transform 0.4s var(--ease-spring), background 0.2s;
+            color: var(--green-600);
+        }
+        .nav-search-btn svg { width: 17px; height: 17px; }
+        .nav.scrolled .nav-search-btn {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+        .nav-search-btn:hover {
+            background: var(--green-100);
+            transform: scale(1.1);
+        }
+
         /* Mobile nav toggle (removed — lang only) */
         .nav-toggle { display: none; }
 
@@ -746,8 +780,8 @@
         .hero-scroll {
             position: absolute;
             bottom: var(--sp-10);
-            left: 50%;
-            transform: translateX(-50%);
+            left: 0;
+            right: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1433,7 +1467,11 @@
     <!-- NAVIGATION -->
     <nav class="nav" id="mainNav" role="navigation" aria-label="Navigation principale">
         <a href="/fr/" class="nav-logo" aria-label="Ecologie.fr — Accueil">Ecologie<span>.</span>fr</a>
-        <div style="position:relative">
+        <div class="nav-right">
+            <button class="nav-search-btn" id="navSearchBtn" aria-label="Rechercher" title="Rechercher">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+            <div style="position:relative">
             <button class="nav-lang" id="langToggle" aria-label="Changer de langue" aria-expanded="false">
                 <span id="langCurrent">FR</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1444,6 +1482,7 @@
                 <a href="/de/">🇩🇪 Deutsch</a>
                 <a href="/es/">🇪🇸 Español</a>
                 <a href="/ja/">🇯🇵 日本語</a>
+            </div>
             </div>
         </div>
     </nav>
@@ -1918,6 +1957,20 @@
         window.addEventListener('scroll', () => {
             nav.classList.toggle('scrolled', window.scrollY > 60);
         }, { passive: true });
+
+        /* ══════════════════════════════════════════
+           NAV SEARCH LOUPE — scroll to search
+        ══════════════════════════════════════════ */
+        const navSearchBtn = document.getElementById('navSearchBtn');
+        if (navSearchBtn) {
+            navSearchBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(() => {
+                    const si = document.getElementById('searchInput');
+                    if (si) { si.focus(); }
+                }, 600);
+            });
+        }
 
         /* ══════════════════════════════════════════
            SEARCH — Animated Placeholder Typing
