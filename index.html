@@ -1565,6 +1565,16 @@
 
                 <div class="books-scroll" id="booksScroll">
 <!-- CAROUSEL_START -->
+                    <article class="book-card">
+                        <div class="book-cover"><img class="book-cover-img" src="/couverture/876955977.avif" alt="Indicateurs pour évaluer les risques liés à…" loading="lazy"></div>
+                        <div class="book-info">
+                            <h3 class="book-title">Indicateurs pour évaluer les risques liés à…</h3>
+                            <p class="book-author">Devillers, James, Farret, Régis, Girardin, Philippe, Rivière, Jean-Louis, Soulas, Guy</p>
+                            <p class="book-desc" style="font-size:0.8rem;color:var(--green-500);line-height:1.5;font-weight:300;margin-bottom:8px;">Ce livre présente une analyse approfondie des outils de mesure permettant d&#039;apprécier les dangers liés aux produits p…</p>
+                            <a href="/fr/page_de_livre/indicateurs-pour-evaluer-les-risques-lies-a-lutilisation-des-pesticides.html" class="book-link">Découvrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                        </div>
+                    </article>
+
 <!-- CAROUSEL_END -->
                 </div>
                 <div class="carousel-progress" id="carouselProgress">
@@ -1889,9 +1899,15 @@
             init();
             draw();
 
+            let _heroLastW = window.innerWidth;
             window.addEventListener('resize', () => {
+                if (window.innerWidth === _heroLastW) return;
+                _heroLastW = window.innerWidth;
+                const prevW = W, prevH = H;
                 resize();
-                init();
+                if (prevW && prevH) {
+                    blobs.forEach(b => { b.x *= W / prevW; b.y *= H / prevH; });
+                }
             });
         })();
 
@@ -2187,9 +2203,18 @@
             resizeCanvas();
             initParticles();
             drawCanvas();
+            let _orgLastW = window.innerWidth;
             window.addEventListener('resize', () => {
+                if (window.innerWidth === _orgLastW) return;
+                _orgLastW = window.innerWidth;
+                const pw = organicEl.parentElement.clientWidth;
+                const ph = organicEl.parentElement.clientHeight;
                 resizeCanvas();
-                initParticles();
+                const nw = organicEl.parentElement.clientWidth;
+                const nh = organicEl.parentElement.clientHeight;
+                if (pw && ph) {
+                    particles.forEach(p => { p.x *= nw / pw; p.y *= nh / ph; });
+                }
             });
         }
 
